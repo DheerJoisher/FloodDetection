@@ -1,0 +1,103 @@
+{
+  "input_rows": 28,
+  "status_counts": {
+    "PREDICTED": 16,
+    "INSUFFICIENT_HISTORY": 12
+  },
+  "predicted_rows": 16,
+  "skipped_rows": [
+    {
+      "input_row_number": 2,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-07",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-07; missing dates: 2019-12-01, 2019-12-02, 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 3,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-08",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-08; missing dates: 2019-12-02, 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 4,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-09",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-09; missing dates: 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 5,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-10",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-10; missing dates: 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 6,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-11",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-11; missing dates: 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 7,
+      "station_id": "Station 1",
+      "feature_date": "2019-12-12",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 1; requires seven consecutive observations through 2019-12-12; missing dates: 2019-12-06."
+    },
+    {
+      "input_row_number": 16,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-07",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-07; missing dates: 2019-12-01, 2019-12-02, 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 17,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-08",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-08; missing dates: 2019-12-02, 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 18,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-09",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-09; missing dates: 2019-12-03, 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 19,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-10",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-10; missing dates: 2019-12-04, 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 20,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-11",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-11; missing dates: 2019-12-05, 2019-12-06."
+    },
+    {
+      "input_row_number": 21,
+      "station_id": "Station 2",
+      "feature_date": "2019-12-12",
+      "prediction_status": "INSUFFICIENT_HISTORY",
+      "status_reason": "Insufficient historical features for station Station 2; requires seven consecutive observations through 2019-12-12; missing dates: 2019-12-06."
+    }
+  ],
+  "unknown_station_ids": [],
+  "date_gaps": [],
+  "ignored_target_only_columns": [],
+  "decision_policy": "softmax argmax",
+  "preprocessor_refitted": false,
+  "input_file": "C:\\Users\\dheer\\data\\Engineering\\Practicals\\CPAD\\Flood\\ml\\data\\sample_unlabeled_input.csv",
+  "output_file": "C:\\Users\\dheer\\data\\Engineering\\Practicals\\CPAD\\Flood\\ml\\outputs\\sample_predictions.csv",
+  "report_file": "C:\\Users\\dheer\\data\\Engineering\\Practicals\\CPAD\\Flood\\ml\\outputs\\sample_predictions.report.json",
+  "model_file": "C:\\Users\\dheer\\data\\Engineering\\Practicals\\CPAD\\Flood\\ml\\models\\flood_risk_mlp_v2.keras"
+}

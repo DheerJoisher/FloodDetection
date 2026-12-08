@@ -1,0 +1,55 @@
+{
+  "method": "ordered unique feature dates; all station rows on each date stay together",
+  "date_count": 2267,
+  "fractions": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15000000000000005
+  },
+  "splits": {
+    "train": {
+      "feature_date_start": "2019-12-07",
+      "feature_date_end": "2024-04-09",
+      "target_date_start": "2019-12-08",
+      "target_date_end": "2024-04-10",
+      "rows": 23790,
+      "unique_dates": 1586,
+      "class_counts": {
+        "LOW": 20274,
+        "MODERATE": 277,
+        "HIGH": 3239
+      }
+    },
+    "validation": {
+      "feature_date_start": "2024-04-10",
+      "feature_date_end": "2025-03-15",
+      "target_date_start": "2024-04-11",
+      "target_date_end": "2025-03-16",
+      "rows": 5100,
+      "unique_dates": 340,
+      "class_counts": {
+        "LOW": 4354,
+        "MODERATE": 59,
+        "HIGH": 687
+      }
+    },
+    "test": {
+      "feature_date_start": "2025-03-16",
+      "feature_date_end": "2026-02-19",
+      "target_date_start": "2025-03-17",
+      "target_date_end": "2026-02-20",
+      "rows": 5115,
+      "unique_dates": 341,
+      "class_counts": {
+        "LOW": 4357,
+        "MODERATE": 72,
+        "HIGH": 686
+      }
+    }
+  },
+  "target_class_order": [
+    "LOW",
+    "MODERATE",
+    "HIGH"
+  ]
+}

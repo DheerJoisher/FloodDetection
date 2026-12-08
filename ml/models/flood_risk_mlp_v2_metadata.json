@@ -1,0 +1,71 @@
+{
+  "model": "flood_risk_mlp_v2.keras",
+  "preprocessor": "flood_risk_preprocessor_v2.joblib",
+  "feature_metadata": "flood_risk_feature_metadata_v2.json",
+  "class_mapping": "flood_risk_class_mapping_v2.json",
+  "selected_candidate": "B_sqrt_class_weights",
+  "selection_basis": "validation only",
+  "validation_metrics": {
+    "accuracy": 0.984313725490196,
+    "balanced_accuracy": 0.7736616369905763,
+    "macro_precision": 0.7823534546724281,
+    "macro_recall": 0.7736616369905763,
+    "macro_f1": 0.7779194594982336,
+    "weighted_f1": 0.9841271670006801,
+    "per_class": {
+      "LOW": {
+        "precision": 0.9899175068744271,
+        "recall": 0.9921910886541112,
+        "f1": 0.9910529938059188,
+        "support": 4354
+      },
+      "MODERATE": {
+        "precision": 0.35714285714285715,
+        "recall": 0.3389830508474576,
+        "f1": 0.34782608695652173,
+        "support": 59
+      },
+      "HIGH": {
+        "precision": 1.0,
+        "recall": 0.9898107714701602,
+        "f1": 0.9948792977322605,
+        "support": 687
+      }
+    },
+    "confusion_matrix": [
+      [
+        4320,
+        34,
+        0
+      ],
+      [
+        39,
+        20,
+        0
+      ],
+      [
+        5,
+        2,
+        680
+      ]
+    ]
+  },
+  "architecture": [
+    46,
+    64,
+    32,
+    3
+  ],
+  "class_weights": {
+    "LOW": 0.2488168621691101,
+    "MODERATE": 2.1286764007217527,
+    "HIGH": 0.6225067371091374
+  },
+  "epochs_trained": 22,
+  "best_epoch": 10,
+  "class_names": [
+    "LOW",
+    "MODERATE",
+    "HIGH"
+  ]
+}

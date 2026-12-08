@@ -1,0 +1,12 @@
+{
+  "class_to_index": {
+    "LOW": 0,
+    "MODERATE": 1,
+    "HIGH": 2
+  },
+  "index_to_class": {
+    "0": "LOW",
+    "1": "MODERATE",
+    "2": "HIGH"
+  }
+}
