@@ -238,8 +238,9 @@ The test set contains only 72 MODERATE targets; the MLP's MODERATE precision
 is low despite higher recall than the Random Forest. Labels are derived from
 existing academic thresholds, so these results do not establish official
 warning capability or prove operational forecasting skill. Further
-time-separated validation and domain review are needed before any integration.
-No model has been integrated into Next.js.
+time-separated validation and domain review are needed before integrating this
+risk-classification model. The separate continuous-discharge forecaster is
+described below.
 
 ## Existing rule-based labels
 
@@ -401,8 +402,9 @@ and exact preprocessing/class metadata are saved separately:
 The test set contains only 72 MODERATE cases, so its estimates are uncertain.
 The improvement is limited, LOW/MODERATE feature overlap remains, and
 rule-derived next-day labels do not establish operational warning skill.
-These results warrant more time-separated data and domain review before any
-application integration. No model has been integrated into Next.js.
+These results warrant more time-separated data and domain review before this
+classification model is integrated into the application. The distinct
+continuous-discharge forecaster is described below.
 
 ## Standalone inference on unlabeled files
 
@@ -437,6 +439,158 @@ and malformed row values receive `INVALID_INPUT`. Date gaps are listed by
 station with missing dates and affected feature/target dates; rows whose
 required windows cross a gap are not predicted until the full seven-day
 history is again available.
+
+## Separate continuous-discharge forecasting
+
+The continuous discharge forecaster is independent of the existing
+LOW/MODERATE/HIGH risk classifier. It uses the same station identities and
+historical observations, but it does not read classifier labels or predictions,
+change classifier artifacts, or feed the cumulative-risk, regional-impact, or
+alert engines. Discharge values in the source workbook have no identified unit;
+the model and API therefore report `discharge_unit_status: UNKNOWN`. No values
+are converted to a guessed unit.
+
+### T+1 dataset and feature contract
+
+The source is `data/raw/godavari_dataset_fyp.xlsx`: 34,110 observations across
+the existing 15 stations, from 2019-12-01 through 2026-02-20. Dataset
+construction validates station/date uniqueness, creates a complete daily
+calendar per station only to detect gaps, and retains a row only when all
+required trailing features and the actual same-station observation on the next
+calendar day exist. Calendar gaps and non-finite readings are never filled.
+There are 34,005 usable T+1 samples: 90 initial rows lack a complete seven-day
+history and 15 final rows lack a next-day target.
+
+Features use only measurements available on or before T:
+
+- Current water level, discharge, rainfall, temperature, humidity, pressure,
+  wind, soil-moisture measurements, minimum temperature, and maximum
+  temperature.
+- Cyclic day-of-year sine/cosine.
+- Lags 1–3 for discharge, water level, and rainfall.
+- Trailing 3-/7-day discharge means and population standard deviations,
+  rainfall sums, and water-level means. Windows include T and require every
+  calendar day in the window.
+- Existing `station_id` as a categorical feature.
+
+`station_name`, dates, and `target_discharge` are audit metadata, not model
+inputs. The target is the measured discharge for the same station at T+1.
+Training builds the dataset directly from the source workbook; it does not
+retrain or alter `ml/predict.py` or any classifier artifact.
+
+### Training and evaluation protocol
+
+Run the training, validation selection, one-time test evaluation, and artifact
+generation from the repository root:
+
+```powershell
+ml\.venv\Scripts\python.exe -m ml.discharge_forecasting.train
+```
+
+The split is by unique chronological feature date, with every station row on a
+date kept together:
+
+| Partition | Feature dates | Target dates | Dates | Rows |
+| --- | --- | --- | ---: | ---: |
+| Train | 2019-12-07–2024-04-09 | 2019-12-08–2024-04-10 | 1,586 | 23,790 |
+| Validation | 2024-04-10–2025-03-15 | 2024-04-11–2025-03-16 | 340 | 5,100 |
+| Test | 2025-03-16–2026-02-19 | 2025-03-17–2026-02-20 | 341 | 5,115 |
+
+The scaler and station encoder are fitted on training data only. Fixed
+validation candidates are persistence (`Q(T)`), Ridge regression, raw-target
+HistGradientBoosting, and log1p-target HistGradientBoosting. The best learned
+regressor is selected using validation MAE (RMSE/name break ties); persistence
+is retained as a benchmark, not used to select the learned regressor. On this
+dataset, `hist_gradient_boosting_log1p` was the best learned candidate. Its
+validation MAE was 10.5449, compared with 10.5315 for persistence; it therefore
+did not establish an improvement over the persistence baseline on validation.
+Test results are reported for comparison and never used for selection.
+
+The measured final test results from the reproducible run are:
+
+| Model | MAE | RMSE | KGE' | NSE | JSD | JDKGE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Persistence | 11.6607 | 46.9278 | 0.9267 | 0.8534 | 0.000013 | 0.9267 |
+| Ridge, raw target | 19.3273 | 47.6681 | 0.8728 | 0.8487 | unavailable | unavailable |
+| HistGradientBoosting, raw target | 23.1959 | 78.2076 | 0.7083 | 0.5927 | unavailable | unavailable |
+| Selected HistGradientBoosting, log1p target | 20.8119 | 70.1862 | 0.7048 | 0.6720 | 0.018715 | 0.7042 |
+
+Each test metric is also reported for each station (341 samples per station)
+in `ml/outputs/discharge_forecasting/evaluation.json`. The selected regressor
+did not outperform persistence on the final test period. This is disclosed
+rather than presented as demonstrated forecasting skill; a longer independent
+evaluation period and hydrological review are needed before operational use.
+Training-only feature distributions, target correlations, and the strongest
+feature-feature correlations are recorded in the same JSON report. Constant
+training features are excluded; no future or target-derived feature is used.
+
+`ml/discharge_forecasting/evaluate.py` loads saved artifacts and defaults to
+the validation split without fitting. `--split test` returns the cached
+one-time test result rather than rerunning test inference. Inference uses only
+the saved model and saved preprocessing:
+
+```powershell
+ml\.venv\Scripts\python.exe -m ml.discharge_forecasting.predict `
+  --input path\to\station_observations.csv
+```
+
+Input CSVs require `date`, `station_id`, and the 12 measurement columns listed
+above; `station_name` is optional. The requested feature date defaults to each
+station's latest input date. The result target date is exactly one calendar day
+later. A gap in T through T-6 returns `INSUFFICIENT_HISTORY`; invalid
+measurements, duplicate station/date rows, and observations after an explicitly
+requested feature date are rejected. Negative model outputs are reported as
+unavailable and are not clipped to zero.
+
+### Hydrological evaluation metrics
+
+Metric calculations are versioned in `ml/discharge_forecasting/metrics.py`.
+Every result includes an availability status/reason and pair counts. Negative
+discharge and non-finite values are excluded before metric calculation.
+The retrospective evaluation contract requires 30 valid paired samples for
+both aggregate and station-level metrics; below that, values are
+`INSUFFICIENT_DATA` rather than fabricated.
+
+- `KGE' = 1 - sqrt((r-1)^2 + (beta-1)^2 + (gamma-1)^2)`, where `r` is Pearson
+  correlation, `beta = mean(predicted)/mean(observed)`, and
+  `gamma = CV(predicted)/CV(observed)`.
+- `NSE = 1 - sum((predicted-observed)^2) /
+  sum((observed-mean(observed))^2)`.
+- JSD uses natural-log Jensen-Shannon divergence between common 20-bin
+  histograms of `log1p(discharge)` for paired observed/predicted flows.
+  Histogram probabilities receive additive smoothing epsilon `1e-12` and are
+  normalized again. This convention is identified as
+  `glofas-aligned-hydrology-v2`.
+- `JDKGE = 1 - sqrt((r-1)^2 + (beta-1)^2 + (gamma-1)^2 + JSD^2)`.
+
+Insufficient pairs, constant observed series, zero means/variance, negative
+flows, and zero-only data return explicit unavailable reasons where the
+corresponding metric is undefined. MAE/RMSE remain available for valid pairs.
+Negative discharge is never silently clipped. These are GloFAS-aligned
+hydrological metrics; the project does not use GloFAS observations or claim
+a GloFAS forecasting model.
+
+### Application endpoints and artifact scope
+
+- `POST /api/discharge-forecasts/run` requires an administrator bearer token.
+  An optional JSON `feature_date` selects a stored observation date; an empty
+  body uses the latest stored date. This endpoint runs saved inference only;
+  it does not train a model.
+- `GET /api/discharge-forecasts/latest` and its optional `station_id` filter
+  are read-only and never invoke inference or training.
+- Forecasts are stored in the dedicated `discharge_forecast_runs` and
+  `discharge_forecasts` tables. Existing `station_predictions`, classifier
+  model files, and flood-monitor orchestration remain separate and unchanged.
+- `POST /api/hydrological-performance/run` requires an administrator bearer
+  token and evaluates only persisted T+1 discharge forecasts against matching
+  `flood_data` discharge observations. It does not generate forecasts or train
+  a model.
+- `GET /api/hydrological-performance/latest` is read-only and returns the most
+  recently persisted overall and station-level evaluation results.
+
+The selected model and fitted preprocessor are saved under
+`ml/models/discharge_forecasting/`. The source/split audit and machine-readable
+and human-readable evaluations are saved under `ml/outputs/discharge_forecasting/`.
 
 Supported `station_id` values are read from the saved one-hot encoder.
 Unknown stations receive `UNSUPPORTED_STATION`; they are not silently encoded

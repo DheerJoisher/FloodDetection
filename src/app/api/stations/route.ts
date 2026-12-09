@@ -10,8 +10,12 @@ export async function GET(): Promise<Response> {
          f.station_id,
          f.station_name,
          sm.canonical_station_name,
+         COALESCE(sm.canonical_station_name, sm.dataset_station_name, f.station_name)
+           AS display_name,
          sm.state,
          sm.district,
+         sm.basin,
+         sm.division,
          sm.river,
          sm.tributary,
          sm.sub_basin,
@@ -21,6 +25,12 @@ export async function GET(): Promise<Response> {
          sm.station_type,
          sm.seasonal_flag,
          sm.cwc_site_code,
+         sm.observation_start_date,
+         sm.rl_zero_gauge,
+         sm.warning_level,
+         sm.danger_level,
+         sm.hfl,
+         sm.hfl_date,
          sm.source,
          sm.source_confidence
        FROM flood_data f

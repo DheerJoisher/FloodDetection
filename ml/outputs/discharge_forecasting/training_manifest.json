@@ -1,0 +1,86 @@
+{
+  "date_count": 2267,
+  "fractions": {
+    "test": 0.15000000000000005,
+    "train": 0.7,
+    "validation": 0.15
+  },
+  "method": "ordered unique feature dates; all station rows on each date stay together",
+  "splits": {
+    "test": {
+      "feature_date_end": "2026-02-19",
+      "feature_date_start": "2025-03-16",
+      "rows": 5115,
+      "rows_per_station": {
+        "Station 1": 341,
+        "Station 10": 341,
+        "Station 11": 341,
+        "Station 12": 341,
+        "Station 13": 341,
+        "Station 14": 341,
+        "Station 15": 341,
+        "Station 2": 341,
+        "Station 3": 341,
+        "Station 4": 341,
+        "Station 5": 341,
+        "Station 6": 341,
+        "Station 7": 341,
+        "Station 8": 341,
+        "Station 9": 341
+      },
+      "target_date_end": "2026-02-20",
+      "target_date_start": "2025-03-17",
+      "unique_dates": 341
+    },
+    "train": {
+      "feature_date_end": "2024-04-09",
+      "feature_date_start": "2019-12-07",
+      "rows": 23790,
+      "rows_per_station": {
+        "Station 1": 1586,
+        "Station 10": 1586,
+        "Station 11": 1586,
+        "Station 12": 1586,
+        "Station 13": 1586,
+        "Station 14": 1586,
+        "Station 15": 1586,
+        "Station 2": 1586,
+        "Station 3": 1586,
+        "Station 4": 1586,
+        "Station 5": 1586,
+        "Station 6": 1586,
+        "Station 7": 1586,
+        "Station 8": 1586,
+        "Station 9": 1586
+      },
+      "target_date_end": "2024-04-10",
+      "target_date_start": "2019-12-08",
+      "unique_dates": 1586
+    },
+    "validation": {
+      "feature_date_end": "2025-03-15",
+      "feature_date_start": "2024-04-10",
+      "rows": 5100,
+      "rows_per_station": {
+        "Station 1": 340,
+        "Station 10": 340,
+        "Station 11": 340,
+        "Station 12": 340,
+        "Station 13": 340,
+        "Station 14": 340,
+        "Station 15": 340,
+        "Station 2": 340,
+        "Station 3": 340,
+        "Station 4": 340,
+        "Station 5": 340,
+        "Station 6": 340,
+        "Station 7": 340,
+        "Station 8": 340,
+        "Station 9": 340
+      },
+      "target_date_end": "2025-03-16",
+      "target_date_start": "2024-04-11",
+      "unique_dates": 340
+    }
+  }
+}

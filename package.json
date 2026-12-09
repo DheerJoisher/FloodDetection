@@ -13,7 +13,8 @@
     "import-data": "node scripts/importData.cjs",
     "seed-admin": "node scripts/seedAdmin.cjs",
     "run-predictions": "node scripts/runPredictions.cjs",
-    "run-automatic": "node scripts/runAutomaticMonitoring.cjs"
+    "run-automatic": "node scripts/runAutomaticMonitoring.cjs",
+    "run-hydrological-evaluation": "node scripts/runHydrologicalEvaluation.cjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

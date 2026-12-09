@@ -20,14 +20,234 @@ export interface DashboardStats {
 export interface Station {
   station_id: string;
   station_name: string | null;
+  display_name?: string | null;
   canonical_station_name?: string | null;
   state?: string | null;
   district?: string | null;
+  basin?: string | null;
+  division?: string | null;
   river?: string | null;
   tributary?: string | null;
   sub_basin?: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  catchment_area_km2?: number | null;
+  station_type?: string | null;
+  cwc_site_code?: string | null;
+  observation_start_date?: string | null;
+  rl_zero_gauge?: number | null;
+  warning_level?: number | null;
+  danger_level?: number | null;
+  hfl?: number | null;
+  hfl_date?: string | null;
+}
+
+export interface HydrologicalMetric {
+  current: number | null;
+  current_date: string | null;
+  previous: number | null;
+  previous_date: string | null;
+  days_since_previous: number | null;
+  previous_is_consecutive: boolean | null;
+  change: number | null;
+  change_percent: number | null;
+  change_percent_status: 'AVAILABLE' | 'ZERO_BASELINE' | 'INSUFFICIENT_DATA';
+  trend: 'RISING' | 'FALLING' | 'STABLE' | 'INSUFFICIENT_DATA';
+  current_status:
+    | 'AVAILABLE'
+    | 'MISSING_OBSERVATION'
+    | 'MISSING_VALUE'
+    | 'INVALID_VALUE';
+  trend_status:
+    | 'AVAILABLE'
+    | 'INSUFFICIENT_DATA'
+    | 'MISSING_CURRENT_VALUE'
+    | 'MISSING_PREVIOUS_OBSERVATION';
+  reason: string | null;
+}
+
+export interface HydrologicalAnalytics {
+  station_id: string;
+  observation_date: string | null;
+  station_metadata_status: 'AVAILABLE' | 'MISSING_STATION_METADATA';
+  water_level: HydrologicalMetric;
+  discharge: HydrologicalMetric;
+  rainfall: {
+    daily: number | null;
+    daily_status: 'AVAILABLE' | 'MISSING_VALUE' | 'INVALID_VALUE' | 'MISSING_OBSERVATION';
+    three_day: RainfallWindow;
+    seven_day: RainfallWindow;
+  };
+  stage: {
+    status:
+      | 'BELOW_WARNING'
+      | 'ABOVE_WARNING'
+      | 'ABOVE_DANGER'
+      | 'AT_OR_ABOVE_HFL'
+      | 'INSUFFICIENT_DATA';
+    threshold_status:
+      | 'AVAILABLE'
+      | 'MISSING_STATION_METADATA'
+      | 'MISSING_THRESHOLDS'
+      | 'INVALID_THRESHOLDS';
+    warning_level: number | null;
+    danger_level: number | null;
+    hfl: number | null;
+    distance_to_warning: number | null;
+    distance_to_danger: number | null;
+    distance_to_hfl: number | null;
+    warning_to_danger_interval_percent: number | null;
+    reason: string | null;
+  };
+  data_quality: {
+    overall_status: 'COMPLETE' | 'PARTIAL' | 'INSUFFICIENT_DATA';
+    observation_status: 'AVAILABLE' | 'MISSING_OBSERVATION';
+    invalid_observation_dates: number;
+    invalid_numeric_values: Array<{ date: string; field: string }>;
+    gaps: Array<{ from_date: string; to_date: string; missing_days: number }>;
+    reasons: string[];
+  };
+}
+
+export interface RainfallWindow {
+  value: number | null;
+  status:
+    | 'AVAILABLE'
+    | 'MISSING_OBSERVATION'
+    | 'DATE_GAP'
+    | 'MISSING_VALUE'
+    | 'INVALID_VALUE';
+  start_date: string | null;
+  end_date: string | null;
+  missing_dates: string[];
+  missing_values: string[];
+  reason: string | null;
+}
+
+export interface HydrographObservation {
+  date: string | null;
+  water_level: number | null;
+  discharge: number | null;
+  rainfall: number | null;
+}
+
+export interface StationHydrograph {
+  station_id: string;
+  window: {
+    start_date: string | null;
+    end_date: string | null;
+    days: number;
+  };
+  thresholds: {
+    warning_level: number | null;
+    danger_level: number | null;
+    hfl: number | null;
+  };
+  observations: HydrographObservation[];
+}
+
+export interface StationIntelligence {
+  contract_version: 'station-intelligence-v1';
+  station: {
+    station_id: string;
+    dataset_station_name: string;
+    display_name: string;
+    canonical_station_name: string | null;
+    state: string | null;
+    district: string | null;
+    basin: string | null;
+    river: string | null;
+    tributary: string | null;
+    sub_basin: string | null;
+    division: string | null;
+    station_type: string | null;
+    cwc_site_code: string | null;
+    latitude: number | null;
+    longitude: number | null;
+    catchment_area_km2: number | null;
+    observation_start_date: string | null;
+    rl_zero_gauge: number | null;
+    warning_level: number | null;
+    danger_level: number | null;
+    hfl: number | null;
+    hfl_date: string | null;
+  };
+  hydrology: HydrologicalAnalytics;
+  flood_risk: {
+    availability_status: 'AVAILABLE' | 'UNAVAILABLE';
+    reason: string | null;
+    feature_date: string | null;
+    target_date: string | null;
+    predicted_risk: 'LOW' | 'MODERATE' | 'HIGH' | null;
+    probability_low: number | null;
+    probability_moderate: number | null;
+    probability_high: number | null;
+    confidence: number | null;
+    prediction_status:
+      | 'PREDICTED'
+      | 'INSUFFICIENT_HISTORY'
+      | 'INVALID_INPUT'
+      | 'UNSUPPORTED_STATION'
+      | null;
+    model_version: string | null;
+    coverage: string | null;
+    status_reason: string | null;
+  };
+  discharge_forecast: {
+    availability_status: 'AVAILABLE' | 'UNAVAILABLE';
+    reason: string | null;
+    feature_date: string | null;
+    target_date: string | null;
+    predicted_discharge: number | null;
+    forecast_status:
+      | 'PREDICTED'
+      | 'INSUFFICIENT_HISTORY'
+      | 'INVALID_INPUT'
+      | 'UNSUPPORTED_STATION'
+      | null;
+    model_version: string | null;
+    forecast_horizon: 'T+1';
+    discharge_unit_status: 'UNKNOWN';
+    input_latest_observation_date: string | null;
+    history_observation_count: number | null;
+    status_reason: string | null;
+  };
+  hydrological_performance: {
+    availability_status: 'AVAILABLE' | 'UNAVAILABLE' | 'MODEL_MISMATCH';
+    reason: string | null;
+    evaluation_id: number | null;
+    model_version: string | null;
+    forecast_horizon: 'T+1';
+    evaluation_start_date: string | null;
+    evaluation_end_date: string | null;
+    metric_definition_version: string | null;
+    valid_sample_count: number | null;
+    station_valid_sample_count: number | null;
+    station_count: number | null;
+    evaluation_status: string | null;
+    station_status: string | null;
+    station_reason: string | null;
+    mae: number | null;
+    rmse: number | null;
+    pearson_r: number | null;
+    bias_ratio: number | null;
+    variability_ratio: number | null;
+    kge_prime: number | null;
+    nse: number | null;
+    jsd: number | null;
+    jdkge: number | null;
+    overall: {
+      mae: number | null;
+      rmse: number | null;
+      pearson_r: number | null;
+      bias_ratio: number | null;
+      variability_ratio: number | null;
+      kge_prime: number | null;
+      nse: number | null;
+      jsd: number | null;
+      jdkge: number | null;
+    };
+  };
 }
 
 export interface FloodRecord {
@@ -203,6 +423,61 @@ export interface LatestPredictionRun {
   failure_count: number;
 }
 
+export type DischargeForecastStatus =
+  | 'PREDICTED'
+  | 'INSUFFICIENT_HISTORY'
+  | 'INVALID_INPUT'
+  | 'UNSUPPORTED_STATION';
+
+export interface DischargeForecastResult {
+  station_id: string;
+  station_name: string | null;
+  feature_date: string;
+  target_date: string;
+  predicted_discharge: number | null;
+  discharge_unit_status: 'UNKNOWN';
+  model_version: string;
+  forecast_status: DischargeForecastStatus;
+  input_latest_observation_date: string | null;
+  history_observation_count: number;
+  status_reason: string | null;
+}
+
+export interface DischargeForecastRunSummary {
+  run_id: number;
+  feature_date: string;
+  target_date: string;
+  status: 'COMPLETED' | 'PARTIAL' | 'COMPLETED_WITH_ERRORS';
+  model_version: string;
+  configured_station_count: number;
+  successful_forecast_count: number;
+  insufficient_history_count: number;
+  failure_count: number;
+  results: DischargeForecastResult[];
+}
+
+export interface PersistedDischargeForecastRun {
+  run_id: number;
+  feature_date: string;
+  target_date: string;
+  started_at: string;
+  completed_at: string | null;
+  status: 'RUNNING' | 'COMPLETED' | 'PARTIAL' | 'COMPLETED_WITH_ERRORS' | 'FAILED';
+  model_version: string;
+  configured_station_count: number;
+  successful_forecast_count: number;
+  insufficient_history_count: number;
+  failure_count: number;
+  error_summary: string | null;
+}
+
+export interface PersistedDischargeForecast extends DischargeForecastResult {
+  forecast_id: number;
+  canonical_station_name: string | null;
+  dataset_station_name: string | null;
+  generated_at: string;
+}
+
 const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || '/api').replace(/\/+$/, '');
 
 export class ApiError extends Error {}
@@ -256,6 +531,21 @@ export const api = {
   stations() {
     return request<{ data: Station[] }>('/stations');
   },
+  stationHydrologicalAnalytics(stationId: string) {
+    return request<HydrologicalAnalytics>(
+      `/stations/${encodeURIComponent(stationId)}/hydrological-analytics`,
+    );
+  },
+  stationIntelligence(stationId: string) {
+    return request<StationIntelligence>(
+      `/stations/${encodeURIComponent(stationId)}/intelligence`,
+    );
+  },
+  stationHydrograph(stationId: string, days = 60) {
+    return request<StationHydrograph>(
+      `/stations/${encodeURIComponent(stationId)}/hydrograph?days=${encodeURIComponent(days)}`,
+    );
+  },
   floodData(filters: {
     station_id?: string;
     start_date?: string;
@@ -292,6 +582,20 @@ export const api = {
   },
   latestPredictionRun() {
     return request<{ data: LatestPredictionRun | null }>('/predictions/runs/latest');
+  },
+  latestDischargeForecasts(stationId?: string) {
+    const query = stationId ? `?station_id=${encodeURIComponent(stationId)}` : '';
+    return request<{
+      data: PersistedDischargeForecastRun | null;
+      forecasts: PersistedDischargeForecast[];
+    }>(`/discharge-forecasts/latest${query}`);
+  },
+  runDischargeForecasts(token: string, featureDate?: string) {
+    return request<DischargeForecastRunSummary>('/discharge-forecasts/run', {
+      method: 'POST',
+      token,
+      body: featureDate ? { feature_date: featureDate } : {},
+    });
   },
   alerts() {
     return request<{ data: FloodAlert[] }>('/alerts');

@@ -1,6 +1,10 @@
 const pool = require('./db.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  deriveProjectThresholds,
+  mergeThresholdMetadata,
+} = require('./station-thresholds.cjs');
 
 const schema = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -53,12 +57,29 @@ const schema = [
     river VARCHAR(100) NULL,
     tributary VARCHAR(100) NULL,
     sub_basin VARCHAR(100) NULL,
+    basin VARCHAR(100) NULL,
+    division VARCHAR(100) NULL,
     latitude DECIMAL(9,6) NULL,
     longitude DECIMAL(9,6) NULL,
     catchment_area_km2 DECIMAL(12,3) NULL,
     station_type VARCHAR(20) NULL,
     seasonal_flag BOOLEAN NOT NULL DEFAULT FALSE,
     cwc_site_code VARCHAR(50) NULL,
+    observation_start_date DATE NULL,
+    rl_zero_gauge DECIMAL(10,2) NULL,
+    warning_level DECIMAL(10,2) NULL,
+    danger_level DECIMAL(10,2) NULL,
+    hfl DECIMAL(10,2) NULL,
+    hfl_date DATE NULL,
+    rl_zero_gauge_provenance VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE',
+    warning_level_provenance VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE',
+    danger_level_provenance VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE',
+    hfl_provenance VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE',
+    hfl_date_provenance VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE',
+    stage_threshold_method VARCHAR(120) NULL,
+    stage_threshold_observation_count INT UNSIGNED NULL,
+    stage_threshold_period_start DATE NULL,
+    stage_threshold_period_end DATE NULL,
     source VARCHAR(255) NULL,
     source_reference VARCHAR(255) NULL,
     source_confidence VARCHAR(30) NOT NULL DEFAULT 'unknown',
@@ -169,6 +190,109 @@ const schema = [
       REFERENCES prediction_runs(run_id)
       ON DELETE SET NULL
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS discharge_forecast_runs (
+    run_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    feature_date DATE NOT NULL,
+    target_date DATE NOT NULL,
+    started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at TIMESTAMP NULL,
+    status VARCHAR(30) NOT NULL,
+    model_version VARCHAR(100) NOT NULL,
+    configured_station_count INT UNSIGNED NOT NULL DEFAULT 0,
+    successful_forecast_count INT UNSIGNED NOT NULL DEFAULT 0,
+    insufficient_history_count INT UNSIGNED NOT NULL DEFAULT 0,
+    failure_count INT UNSIGNED NOT NULL DEFAULT 0,
+    error_summary TEXT NULL,
+    PRIMARY KEY (run_id),
+    UNIQUE KEY uq_discharge_forecast_run (feature_date, model_version),
+    KEY idx_discharge_forecast_runs_status (status),
+    KEY idx_discharge_forecast_runs_feature_date (feature_date)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS discharge_forecasts (
+    forecast_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    station_id VARCHAR(50) NOT NULL,
+    feature_date DATE NOT NULL,
+    target_date DATE NOT NULL,
+    predicted_discharge DOUBLE NULL,
+    discharge_unit_status VARCHAR(20) NOT NULL DEFAULT 'UNKNOWN',
+    forecast_status VARCHAR(30) NOT NULL,
+    model_version VARCHAR(100) NOT NULL,
+    input_latest_observation_date DATE NULL,
+    history_observation_count SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    status_reason TEXT NULL,
+    run_id BIGINT UNSIGNED NULL,
+    generated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (forecast_id),
+    UNIQUE KEY uq_discharge_forecast_station_date_model (
+      station_id,
+      feature_date,
+      model_version
+    ),
+    KEY idx_discharge_forecasts_target_date (target_date),
+    KEY idx_discharge_forecasts_status (forecast_status),
+    CONSTRAINT fk_discharge_forecast_station FOREIGN KEY (station_id)
+      REFERENCES station_metadata(station_id)
+      ON DELETE CASCADE,
+    CONSTRAINT fk_discharge_forecast_run FOREIGN KEY (run_id)
+      REFERENCES discharge_forecast_runs(run_id)
+      ON DELETE SET NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS hydrological_evaluation_runs (
+    evaluation_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    model_version VARCHAR(100) NOT NULL,
+    forecast_horizon VARCHAR(30) NOT NULL DEFAULT 'T+1',
+    evaluation_start_date DATE NULL,
+    evaluation_end_date DATE NULL,
+    metric_definition_version VARCHAR(100) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    completed_at TIMESTAMP NULL,
+    valid_sample_count INT UNSIGNED NOT NULL DEFAULT 0,
+    station_count INT UNSIGNED NOT NULL DEFAULT 0,
+    total_forecast_pairs INT UNSIGNED NOT NULL DEFAULT 0,
+    excluded_pair_count INT UNSIGNED NOT NULL DEFAULT 0,
+    exclusion_summary TEXT NULL,
+    overall_mae DOUBLE NULL,
+    overall_rmse DOUBLE NULL,
+    overall_kge_prime DOUBLE NULL,
+    overall_pearson_r DOUBLE NULL,
+    overall_bias_ratio DOUBLE NULL,
+    overall_variability_ratio DOUBLE NULL,
+    overall_nse DOUBLE NULL,
+    overall_jsd DOUBLE NULL,
+    overall_jdkge DOUBLE NULL,
+    error_summary TEXT NULL,
+    PRIMARY KEY (evaluation_id),
+    UNIQUE KEY uq_hydrological_evaluation (model_version, forecast_horizon, metric_definition_version, evaluation_start_date, evaluation_end_date),
+    KEY idx_hydrological_evaluation_status (status),
+    KEY idx_hydrological_evaluation_dates (evaluation_start_date, evaluation_end_date)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS hydrological_station_metrics (
+    metric_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    evaluation_id BIGINT UNSIGNED NOT NULL,
+    station_id VARCHAR(50) NOT NULL,
+    valid_sample_count INT UNSIGNED NOT NULL DEFAULT 0,
+    kge_prime DOUBLE NULL,
+    pearson_r DOUBLE NULL,
+    bias_ratio DOUBLE NULL,
+    variability_ratio DOUBLE NULL,
+    nse DOUBLE NULL,
+    jsd DOUBLE NULL,
+    jdkge DOUBLE NULL,
+    mae DOUBLE NULL,
+    rmse DOUBLE NULL,
+    status VARCHAR(30) NOT NULL,
+    reason TEXT NULL,
+    PRIMARY KEY (metric_id),
+    UNIQUE KEY uq_hydrological_station_metric (evaluation_id, station_id),
+    KEY idx_hydrological_station_metrics_station (station_id),
+    CONSTRAINT fk_hydrological_metric_evaluation FOREIGN KEY (evaluation_id)
+      REFERENCES hydrological_evaluation_runs(evaluation_id)
+      ON DELETE CASCADE,
+    CONSTRAINT fk_hydrological_metric_station FOREIGN KEY (station_id)
+      REFERENCES station_metadata(station_id)
+      ON DELETE CASCADE
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
 async function setupDatabase() {
@@ -181,31 +305,66 @@ async function setupDatabase() {
     for (const statement of schema) {
       await pool.query(statement);
     }
-    const [subBasinColumns] = await pool.query(
-      `SELECT COLUMN_NAME FROM information_schema.COLUMNS
-       WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'station_metadata' AND COLUMN_NAME = 'sub_basin'`,
-      [process.env.DB_NAME || 'flood_management'],
-    );
-    if (subBasinColumns.length === 0) {
-      await pool.query(
-        'ALTER TABLE station_metadata ADD COLUMN sub_basin VARCHAR(100) NULL AFTER tributary',
-      );
-    }
     const [metadataColumns] = await pool.query(
       `SELECT COLUMN_NAME FROM information_schema.COLUMNS
        WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'station_metadata'`,
       [process.env.DB_NAME || 'flood_management'],
     );
     const metadataColumnNames = new Set(metadataColumns.map((row) => row.COLUMN_NAME));
-    if (!metadataColumnNames.has('source_reference')) {
-      await pool.query(
-        'ALTER TABLE station_metadata ADD COLUMN source_reference VARCHAR(255) NULL AFTER source',
-      );
+    const metadataColumnDefinitions = {
+      sub_basin: 'VARCHAR(100) NULL',
+      basin: 'VARCHAR(100) NULL',
+      division: 'VARCHAR(100) NULL',
+      observation_start_date: 'DATE NULL',
+      rl_zero_gauge: 'DECIMAL(10,2) NULL',
+      warning_level: 'DECIMAL(10,2) NULL',
+      danger_level: 'DECIMAL(10,2) NULL',
+      hfl: 'DECIMAL(10,2) NULL',
+      hfl_date: 'DATE NULL',
+      rl_zero_gauge_provenance: "VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE'",
+      warning_level_provenance: "VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE'",
+      danger_level_provenance: "VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE'",
+      hfl_provenance: "VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE'",
+      hfl_date_provenance: "VARCHAR(30) NOT NULL DEFAULT 'UNAVAILABLE'",
+      stage_threshold_method: 'VARCHAR(120) NULL',
+      stage_threshold_observation_count: 'INT UNSIGNED NULL',
+      stage_threshold_period_start: 'DATE NULL',
+      stage_threshold_period_end: 'DATE NULL',
+      source_reference: 'VARCHAR(255) NULL',
+      purpose: 'VARCHAR(20) NULL',
+    };
+    for (const [column, definition] of Object.entries(metadataColumnDefinitions)) {
+      if (!metadataColumnNames.has(column)) {
+        await pool.query(
+          `ALTER TABLE station_metadata ADD COLUMN \`${column}\` ${definition}`,
+        );
+      }
     }
-    if (!metadataColumnNames.has('purpose')) {
-      await pool.query(
-        'ALTER TABLE station_metadata ADD COLUMN purpose VARCHAR(20) NULL AFTER source_confidence',
-      );
+    const [evaluationColumns] = await pool.query(
+      `SELECT COLUMN_NAME FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = ? AND TABLE_NAME = 'hydrological_evaluation_runs'`,
+      [process.env.DB_NAME || 'flood_management'],
+    );
+    const evaluationColumnNames = new Set(
+      evaluationColumns.map((row) => row.COLUMN_NAME),
+    );
+    const evaluationColumnDefinitions = {
+      overall_mae: 'DOUBLE NULL',
+      overall_rmse: 'DOUBLE NULL',
+      overall_kge_prime: 'DOUBLE NULL',
+      overall_pearson_r: 'DOUBLE NULL',
+      overall_bias_ratio: 'DOUBLE NULL',
+      overall_variability_ratio: 'DOUBLE NULL',
+      overall_nse: 'DOUBLE NULL',
+      overall_jsd: 'DOUBLE NULL',
+      overall_jdkge: 'DOUBLE NULL',
+    };
+    for (const [column, definition] of Object.entries(evaluationColumnDefinitions)) {
+      if (!evaluationColumnNames.has(column)) {
+        await pool.query(
+          `ALTER TABLE hydrological_evaluation_runs ADD COLUMN \`${column}\` ${definition}`,
+        );
+      }
     }
     const metadataPath = path.resolve(__dirname, '..', 'src', 'data', 'station-metadata.json');
     const stations = JSON.parse(fs.readFileSync(metadataPath, 'utf8'));
@@ -213,14 +372,17 @@ async function setupDatabase() {
       await pool.execute(
         `INSERT INTO station_metadata (
           station_id, dataset_station_name, canonical_station_name, state, district,
-          river, tributary, sub_basin, latitude, longitude, catchment_area_km2, station_type,
-          seasonal_flag, cwc_site_code, source, source_reference, source_confidence, purpose
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          basin, division, river, tributary, sub_basin, latitude, longitude,
+          catchment_area_km2, station_type, seasonal_flag, cwc_site_code,
+          source, source_reference, source_confidence, purpose
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
           dataset_station_name = VALUES(dataset_station_name),
           canonical_station_name = VALUES(canonical_station_name),
           state = VALUES(state),
           district = VALUES(district),
+          basin = VALUES(basin),
+          division = VALUES(division),
           river = VALUES(river),
           tributary = VALUES(tributary),
           sub_basin = VALUES(sub_basin),
@@ -240,6 +402,8 @@ async function setupDatabase() {
           station.canonical_station_name,
           station.state,
           station.district,
+          station.basin,
+          station.division,
           station.river,
           station.tributary,
           station.sub_basin,
@@ -254,6 +418,52 @@ async function setupDatabase() {
           station.source_confidence,
           station.purpose,
         ],
+      );
+    }
+
+    await pool.query(
+      `UPDATE station_metadata sm
+       LEFT JOIN (
+         SELECT station_id, MIN(\`date\`) AS observation_start_date
+         FROM flood_data
+         GROUP BY station_id
+       ) observations ON observations.station_id = sm.station_id
+       SET sm.observation_start_date = observations.observation_start_date`,
+    );
+
+    const [observationRows] = await pool.query(
+      `SELECT station_id, \`date\`, waterlevel
+       FROM flood_data
+       ORDER BY station_id ASC, \`date\` ASC`,
+    );
+    const observationsByStation = new Map();
+    for (const observation of observationRows) {
+      const stationObservations = observationsByStation.get(observation.station_id) ?? [];
+      stationObservations.push(observation);
+      observationsByStation.set(observation.station_id, stationObservations);
+    }
+
+    const [thresholdRows] = await pool.query(
+      `SELECT station_id, rl_zero_gauge, warning_level, danger_level, hfl, hfl_date,
+        rl_zero_gauge_provenance, warning_level_provenance, danger_level_provenance,
+        hfl_provenance, hfl_date_provenance
+       FROM station_metadata`,
+    );
+    const thresholdRowByStation = new Map(
+      thresholdRows.map((row) => [row.station_id, row]),
+    );
+    for (const station of stations) {
+      const derived = deriveProjectThresholds(
+        observationsByStation.get(station.station_id) ?? [],
+      );
+      const existing = thresholdRowByStation.get(station.station_id);
+      const updates = mergeThresholdMetadata(existing, derived);
+      const assignments = Object.keys(updates)
+        .map((field) => `\`${field}\` = ?`);
+      const values = [...Object.values(updates), station.station_id];
+      await pool.execute(
+        `UPDATE station_metadata SET ${assignments.join(', ')} WHERE station_id = ?`,
+        values,
       );
     }
     console.log('Database tables are ready in the configured database.');

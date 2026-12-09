@@ -1,0 +1,1044 @@
+{
+  "evaluation": "saved-model validation evaluation; no fitting or test-set access",
+  "feature_date_range": [
+    "2024-04-10",
+    "2025-03-15"
+  ],
+  "metrics": {
+    "overall": {
+      "bias_ratio": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.8947974373745813
+      },
+      "excluded_non_finite_pair_count": 0,
+      "jdkge": {
+        "bias_ratio": 0.8947974373745813,
+        "correlation": 0.7797097926879938,
+        "jsd": 0.007938914845880728,
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.74968790834236,
+        "variability_ratio": 0.9452481759155845
+      },
+      "jsd": {
+        "bin_count": 35,
+        "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+        "epsilon": 1e-06,
+        "log_support": [
+          -2.659260036932778,
+          7.902894159173971
+        ],
+        "reason": null,
+        "status": "AVAILABLE",
+        "timestep_seconds": 86400,
+        "value": 0.007938914845880728
+      },
+      "kge_prime": {
+        "bias_ratio": 0.8947974373745813,
+        "correlation": 0.7797097926879938,
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.7498138355921883,
+        "variability_ratio": 0.9452481759155845
+      },
+      "mae": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 10.544852206942748
+      },
+      "nse": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.6019146932200943
+      },
+      "pearson_r": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.7797097926879938
+      },
+      "rmse": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 52.46788942231584
+      },
+      "valid_pair_count": 5100,
+      "variability_ratio": {
+        "reason": null,
+        "status": "AVAILABLE",
+        "value": 0.9452481759155845
+      }
+    },
+    "per_station": {
+      "Station 1": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8311832720800427
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.8311832720800427,
+          "correlation": 0.8183937490869191,
+          "jsd": 0.039972192428586316,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.649113895802393,
+          "variability_ratio": 0.7549625254065815
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            2.0373166153791646,
+            6.763388249450948
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.039972192428586316
+        },
+        "kge_prime": {
+          "bias_ratio": 0.8311832720800427,
+          "correlation": 0.8183937490869191,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6513981039187738,
+          "variability_ratio": 0.7549625254065815
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 20.109322522602827
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6200020785471781
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8183937490869191
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 58.84067059599148
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7549625254065815
+        }
+      },
+      "Station 10": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9360413246264824
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9360413246264824,
+          "correlation": 0.8741927943688093,
+          "jsd": 0.01085565731685698,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8279005029086538,
+          "variability_ratio": 0.9021111525297721
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            0.5306282510621704,
+            5.333684510385328
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.01085565731685698
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9360413246264824,
+          "correlation": 0.8741927943688093,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8282432196292873,
+          "variability_ratio": 0.9021111525297721
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 3.5034117831947555
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7616994894967278
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8741927943688093
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 15.318278397006491
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9021111525297721
+        }
+      },
+      "Station 11": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9802813684847151
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9802813684847151,
+          "correlation": 0.8523642746275333,
+          "jsd": 0.024896962262712596,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7919281711769133,
+          "variability_ratio": 0.8568605736186463
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -0.3285040669720361,
+            6.496171489865795
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.024896962262712596
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9802813684847151,
+          "correlation": 0.8523642746275333,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7934230719081317,
+          "variability_ratio": 0.8568605736186463
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 6.557970819062845
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7263178226571492
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8523642746275333
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 27.20945309468828
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8568605736186463
+        }
+      },
+      "Station 12": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7310517722685362
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.7310517722685362,
+          "correlation": 0.801673361633823,
+          "jsd": 0.09279064286609201,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6509114406078089,
+          "variability_ratio": 1.0398260493834006
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.2378743560016174,
+            7.0226898170742365
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.09279064286609201
+        },
+        "kge_prime": {
+          "bias_ratio": 0.7310517722685362,
+          "correlation": 0.801673361633823,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6634695869687068,
+          "variability_ratio": 1.0398260493834006
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 23.89529760015973
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6152564214827011
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.801673361633823
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 69.60125873803067
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.0398260493834006
+        }
+      },
+      "Station 13": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9177143966079643
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9177143966079643,
+          "correlation": 0.9245167826822921,
+          "jsd": 0.02317452518201151,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8789259015375631,
+          "variability_ratio": 0.959339920328946
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.0216512475319814,
+            5.723078849777225
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.02317452518201151
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9177143966079643,
+          "correlation": 0.9245167826822921,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8811644888887157,
+          "variability_ratio": 0.959339920328946
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 3.7165218697702183
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.850393753116357
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9245167826822921
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 12.371833344871824
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.959339920328946
+        }
+      },
+      "Station 14": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7665327870663552
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.7665327870663552,
+          "correlation": 0.8352493877054746,
+          "jsd": 0.020494742218376667,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6303187990894805,
+          "variability_ratio": 0.7663454428400309
+        },
+        "jsd": {
+          "bin_count": 28,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -0.5621189181535413,
+            6.769779740037806
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.020494742218376667
+        },
+        "kge_prime": {
+          "bias_ratio": 0.7665327870663552,
+          "correlation": 0.8352493877054746,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6308873398973613,
+          "variability_ratio": 0.7663454428400309
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 4.203015250088208
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6350577024560138
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8352493877054746
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 33.572334233714216
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7663454428400309
+        }
+      },
+      "Station 15": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8445078664969086
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.8445078664969086,
+          "correlation": 0.7684587025270505,
+          "jsd": 0.10328099987037594,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7014940855033386,
+          "variability_ratio": 0.9745119628361968
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            0.7839015438284094,
+            6.97354301952014
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.10328099987037594
+        },
+        "kge_prime": {
+          "bias_ratio": 0.8445078664969086,
+          "correlation": 0.7684587025270505,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7199306941929131,
+          "variability_ratio": 0.9745119628361968
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 40.198567633357584
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.5591119808606264
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7684587025270505
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 80.33624925783356
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9745119628361968
+        }
+      },
+      "Station 2": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9494548179852333
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9494548179852333,
+          "correlation": 0.8318394856679439,
+          "jsd": 0.011813503326302606,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.78622320713719,
+          "variability_ratio": 0.8786402690323488
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            0.01980262729617973,
+            4.872904620630176
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.011813503326302606
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9494548179852333,
+          "correlation": 0.8318394856679439,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7865498692765258,
+          "variability_ratio": 0.8786402690323488
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 3.2365950384767075
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6907695332589496
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8318394856679439
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 9.71472308394831
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8786402690323488
+        }
+      },
+      "Station 3": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9990408334462327
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9990408334462327,
+          "correlation": 0.8817216626513026,
+          "jsd": 0.02047661789671677,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8054147134313945,
+          "variability_ratio": 0.8468547853112999
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.9661128563728327,
+            5.815085299769657
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.02047661789671677
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9990408334462327,
+          "correlation": 0.8817216626513026,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8064951115126592,
+          "variability_ratio": 0.8468547853112999
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 4.056804343347746
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7761599598508437
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8817216626513026
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 15.053557450936209
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8468547853112999
+        }
+      },
+      "Station 4": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9698141051103074
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9698141051103074,
+          "correlation": 0.8468343176311414,
+          "jsd": 0.009507590124879159,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8231810885429568,
+          "variability_ratio": 0.9175159489776277
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            0.598836501088704,
+            5.385870263555899
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.009507590124879159
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9698141051103074,
+          "correlation": 0.8468343176311414,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.823436886131698,
+          "variability_ratio": 0.9175159489776277
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 3.1769322399518463
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7148735685922163
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8468343176311414
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 12.133440052078678
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9175159489776277
+        }
+      },
+      "Station 5": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9511513795727169
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9511513795727169,
+          "correlation": 0.8620575491415134,
+          "jsd": 0.021685548594062923,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7994602476525345,
+          "variability_ratio": 0.8646056803729841
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.0788096613719298,
+            6.2504577513158885
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.021685548594062923
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9511513795727169,
+          "correlation": 0.8620575491415134,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8006361887057802,
+          "variability_ratio": 0.8646056803729841
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 4.211880728145279
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7413010801021319
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8620575491415134
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 22.739850365626054
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8646056803729841
+        }
+      },
+      "Station 6": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.1185885570392828
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 1.1185885570392828,
+          "correlation": 0.9022575802796823,
+          "jsd": 0.02679879954230186,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8338350772684665,
+          "variability_ratio": 0.9427655749043811
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.7147984280919266,
+            5.0317442573064906
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.02679879954230186
+        },
+        "kge_prime": {
+          "bias_ratio": 1.1185885570392828,
+          "correlation": 0.9022575802796823,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8360103482244443,
+          "variability_ratio": 0.9427655749043811
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 2.8627559030447736
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7877843521563677
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9022575802796823
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 8.069224459495352
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9427655749043811
+        }
+      },
+      "Station 7": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.0380871813235708
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 1.0380871813235708,
+          "correlation": 0.8354009822333969,
+          "jsd": 0.036091795869178725,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.781856312129213,
+          "variability_ratio": 1.1331937716182696
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.9661128563728327,
+            6.682866423404389
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.036091795869178725
+        },
+        "kge_prime": {
+          "bias_ratio": 1.0380871813235708,
+          "correlation": 0.8354009822333969,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.7848627163209387,
+          "variability_ratio": 1.1331937716182696
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 7.730419192704771
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.5813912419554641
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8354009822333969
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 29.812524555131024
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.1331937716182696
+        }
+      },
+      "Station 8": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9718131878010178
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 0.9718131878010178,
+          "correlation": 0.9061714059473753,
+          "jsd": 0.017137668777385314,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8944904815686333,
+          "variability_ratio": 1.0352172875824164
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -1.3470736479666092,
+            4.958059535250007
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.017137668777385314
+        },
+        "kge_prime": {
+          "bias_ratio": 0.9718131878010178,
+          "correlation": 0.9061714059473753,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8958916007783447,
+          "variability_ratio": 1.0352172875824164
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 2.482672327568837
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8107516930129528
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.9061714059473753
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 7.602077590009853
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.0352172875824164
+        }
+      },
+      "Station 9": {
+        "bias_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 1.068305457977429
+        },
+        "excluded_non_finite_pair_count": 0,
+        "jdkge": {
+          "bias_ratio": 1.068305457977429,
+          "correlation": 0.6729278224185565,
+          "jsd": 0.026384172191326626,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6380091003819799,
+          "variability_ratio": 0.8632540972216415
+        },
+        "jsd": {
+          "bin_count": 25,
+          "binning": "FREEDMAN_DIACONIS_LOG_FLOW_25_TO_100_DAILY",
+          "epsilon": 1e-06,
+          "log_support": [
+            -2.659260036932778,
+            7.902894159173971
+          ],
+          "reason": null,
+          "status": "AVAILABLE",
+          "timestep_seconds": 86400,
+          "value": 0.026384172191326626
+        },
+        "kge_prime": {
+          "bias_ratio": 1.068305457977429,
+          "correlation": 0.6729278224185565,
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.638971902943771,
+          "variability_ratio": 0.8632540972216415
+        },
+        "mae": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 28.230615852665068
+        },
+        "nse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.39022733234960094
+        },
+        "pearson_r": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.6729278224185565
+        },
+        "rmse": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 149.26671954760462
+        },
+        "valid_pair_count": 340,
+        "variability_ratio": {
+          "reason": null,
+          "status": "AVAILABLE",
+          "value": 0.8632540972216415
+        }
+      }
+    }
+  },
+  "model_version": "discharge-forecast-v1",
+  "rows": 5100,
+  "source_sha256": "e75ec788645c308529adcb24eecc610f03877fbac70381dbee25628b0a87a002",
+  "split": "validation",
+  "target_column": "target_discharge",
+  "target_date_range": [
+    "2024-04-11",
+    "2025-03-16"
+  ]
+}

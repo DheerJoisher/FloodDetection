@@ -18,6 +18,8 @@ export interface StationNode {
   canonical_station_name: string | null;
   state: string | null;
   district: string | null;
+  basin: string | null;
+  division: string | null;
   river: string | null;
   tributary: string | null;
   sub_basin: string | null;
@@ -98,6 +100,8 @@ interface RawMetadata {
   canonical_station_name: string | null;
   state: string | null;
   district: string | null;
+  basin: string | null;
+  division: string | null;
   river: string | null;
   tributary: string | null;
   sub_basin: string | null;
@@ -201,6 +205,8 @@ export function loadHydrologyGraph(): { nodes: StationNode[]; edges: GraphEdge[]
     canonical_station_name: station.canonical_station_name,
     state: station.state,
     district: station.district,
+    basin: station.basin,
+    division: station.division,
     river: station.river,
     tributary: station.tributary,
     sub_basin: station.sub_basin,

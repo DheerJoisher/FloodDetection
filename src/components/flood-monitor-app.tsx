@@ -25,6 +25,7 @@ import {
 } from '@/lib/api-client';
 
 import dynamic from 'next/dynamic';
+import StationDetailPanel from '@/components/station-detail-panel';
 
 const GodavariRiskMap = dynamic(
   () => import('@/components/godavari-risk-map'),
@@ -731,34 +732,11 @@ function MonitoringIntelligence(props: {
       </div>
 
       {selectedStation && (
-        <aside className="selected-station-card" aria-label="Selected station details">
-          <button
-            type="button"
-            aria-label="Close selected station details"
-            onClick={() => setSelectedStation(null)}
-          >
-            ×
-          </button>
-          <p className="eyebrow">SELECTED STATION</p>
-          <h3>{selectedStation.canonical_station_name || selectedStation.station_name}</h3>
-          <p>Station ID: {selectedStation.station_id}</p>
-          <p>{selectedStation.state ?? 'State unavailable'} · {selectedStation.district ?? 'District unavailable'}</p>
-          <p>{selectedStation.tributary ? `Godavari / ${selectedStation.tributary}` : 'River system unavailable'}</p>
-          {selectedStation.prediction_status === 'PREDICTED' ? (
-            <>
-              <RiskBadge level={selectedStation.predicted_class ?? 'UNKNOWN'} />
-              <div className="probability-grid">
-                <span>LOW <strong>{formatProbability(selectedStation.probability_low)}</strong></span>
-                <span>MODERATE <strong>{formatProbability(selectedStation.probability_moderate)}</strong></span>
-                <span>HIGH <strong>{formatProbability(selectedStation.probability_high)}</strong></span>
-              </div>
-              <p>Model confidence: {formatProbability(selectedStation.confidence)}</p>
-            </>
-          ) : (
-            <p>Prediction status: {selectedStation.prediction_status.replace(/_/g, ' ')}</p>
-          )}
-          <p>Feature: {formatDate(selectedStation.feature_date)} · Target: {formatDate(selectedStation.target_date)}</p>
-        </aside>
+        <StationDetailPanel
+          key={selectedStation.station_id}
+          stationId={selectedStation.station_id}
+          onClose={() => setSelectedStation(null)}
+        />
       )}
 
       <section className="station-evidence" aria-label="Station prediction evidence">
